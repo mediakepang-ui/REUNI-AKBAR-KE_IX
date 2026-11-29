@@ -12,6 +12,7 @@
   --hijau-gelap: #073f37;
   --krem: #fff9e9;
   --emas: #ffb45b;
+  --putih: #ffffff;
 }
 
 * {
@@ -170,18 +171,49 @@ section {
   color: white;
 }
 
-form {
-  max-width: 500px;
-  margin: 25px auto;
+.rsvp .subjudul {
+  color: var(--emas);
 }
 
-input, select {
+#formRsvp {
+  max-width: 500px;
+  margin: 25px auto 0;
+}
+
+#formRsvp input,
+#formRsvp select {
   width: 100%;
   padding: 14px;
   margin-bottom: 12px;
-  border: none;
+  border: 2px solid transparent;
   border-radius: 10px;
   font-size: 16px;
+  font-family: inherit;
+  background: white;
+  color: #183b35;
+}
+
+#formRsvp input:focus,
+#formRsvp select:focus {
+  outline: none;
+  border-color: var(--emas);
+}
+
+#formRsvp .btn {
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 15px;
+  font-size: 16px;
+}
+
+#hasil {
+  margin-top: 18px;
+  line-height: 1.7;
+}
+
+#hasil a {
+  color: var(--emas);
+  font-weight: bold;
 }
 
 /* FOOTER */
@@ -222,9 +254,9 @@ footer {
 }
 #lokasi {
   background-image:
-    linear-gradient(rgba(255, 249, 233, 0.8), rgba(255, 249, 233, 0.8)),
-    url("cihuy-3.jpg");
-  background-size: 110%;
+    linear-gradient(rgba(255, 249, 233, 0.5), rgba(255, 249, 233, 0.5)),
+    url("lokasi.png");
+  background-size: cover;
   background-position: center;
 }
 .sambutan {
@@ -383,7 +415,7 @@ html { scroll-behavior: smooth; }
       <div class="card">
         <h3>⏰ Waktu</h3>
         <p>
-          <b>08.00 WIB -</b><br>
+          <b>08.00 WIB</b><br>
           Sampai selesai
         </p>
       </div>
@@ -391,7 +423,7 @@ html { scroll-behavior: smooth; }
       <div class="card">
         <h3><img class="ikon-kartu" src="k-logo.png" alt=""> Lokasi</h3>
         <p>
-          Jl. Raya Martajasah<br>
+          STAI Syaichona Moh. Cholil<br>
           Bangkalan
         </p>
       </div>
@@ -454,18 +486,19 @@ html { scroll-behavior: smooth; }
 
     <div class="lokasi">
 
-      <h3>Jl. Raya Martajasah, Bangkalan</h3>
+      <h3>STAI Syaichona Moh. Cholil</h3>
 
       <p>
         Kami tunggu kehadiran seluruh alumni.
       </p>
 
       <a
-        class="btn"
-        href="https://www.google.com/maps/search/?api=1&query=Jl.+Raya+Martajasah+Bangkalan"
-        target="_blank">
-        Buka Google Maps
-      </a>
+  class="btn"
+  href="https://maps.app.goo.gl/iq4DZNWiEdiFaLef6"
+  target="_blank"
+  rel="noopener">
+  Buka Google Maps
+</a>
 
     </div>
 
@@ -474,7 +507,7 @@ html { scroll-behavior: smooth; }
 </section>
 
 <!-- RSVP -->
-<section class="rsvp">
+<section class="rsvp" id="rsvp">
 
   <div class="container">
 
@@ -493,25 +526,23 @@ html { scroll-behavior: smooth; }
         type="text"
         id="nama"
         placeholder="Nama lengkap"
+        autocomplete="name"
         required>
 
       <select id="status" required>
         <option value="">Pilih kehadiran</option>
-        <option value="Insyaallah hadir">
-          Insyaallah hadir
-        </option>
-        <option value="Belum bisa hadir">
-          Belum bisa hadir
-        </option>
+        <option value="Pasti hadir">Insyaallah hadir</option>
+        <option value="Insyaallah hadir">Insyaallah hadir</option>
+        <option value="Belum bisa hadir">Belum bisa hadir</option>
       </select>
 
       <button class="btn" type="submit">
-        Kirim Konfirmasi
+        Kirim Konfirmasi via WhatsApp
       </button>
 
     </form>
 
-    <p id="hasil"></p>
+    <p id="hasil" aria-live="polite"></p>
 
   </div>
 
@@ -583,23 +614,47 @@ hitungMundur();
 
 setInterval(hitungMundur, 1000);
 
+// FORM KONFIRMASI -> WHATSAPP
+const NOMOR_WA = "6285808701302"; // nomor panitia
 
-// FORM KONFIRMASI
-document.getElementById("formRsvp")
-.addEventListener("submit", function(event) {
+const formRsvp = document.getElementById("formRsvp");
 
-  event.preventDefault();
+if (formRsvp) {
+  formRsvp.addEventListener("submit", function (event) {
 
-  const nama = document.getElementById("nama").value;
-  const status = document.getElementById("status").value;
+    event.preventDefault();
 
-  const pesan =
-    "Assalamu'alaikum, saya " + nama +
-    ". Konfirmasi Reuni Akbar Ke IX: " + status + ".";
+    const nama = document.getElementById("nama").value.trim();
+    const status = document.getElementById("status").value;
+    const hasil = document.getElementById("hasil");
 
-  document.getElementById("hasil").innerText = pesan;
+    if (!nama || !status) {
+      hasil.textContent = "Mohon isi nama dan pilih kehadiran.";
+      return;
+    }
 
-});
+    const pesan =
+      "Assalamu'alaikum, saya " + nama +
+      ". Konfirmasi Reuni Akbar Ke IX  FORKOM ASSABIL: " + status + ".";
+
+    const url = "https://wa.me/" + NOMOR_WA +
+      "?text=" + encodeURIComponent(pesan);
+
+    hasil.textContent = "Membuka WhatsApp... Jika tidak terbuka, ";
+
+    const tautan = document.createElement("a");
+    tautan.href = url;
+    tautan.target = "_blank";
+    tautan.rel = "noopener";
+    tautan.textContent = "klik di sini";
+    hasil.appendChild(tautan);
+    hasil.appendChild(document.createTextNode("."));
+
+    window.open(url, "_blank", "noopener");
+
+  });
+}
+
 // ANIMASI SAAT SCROLL
 const elemenAnimasi = document.querySelectorAll("section .container, footer");
 
