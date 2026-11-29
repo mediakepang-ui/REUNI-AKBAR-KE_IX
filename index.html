@@ -531,7 +531,7 @@ html { scroll-behavior: smooth; }
 
       <select id="status" required>
         <option value="">Pilih kehadiran</option>
-        <option value="Pasti hadir">Insyaallah hadir</option>
+        <option value="Pasti hadir">Pasti hadir</option>
         <option value="Insyaallah hadir">Insyaallah hadir</option>
         <option value="Belum bisa hadir">Belum bisa hadir</option>
       </select>
@@ -635,7 +635,7 @@ if (formRsvp) {
 
     const pesan =
       "Assalamu'alaikum, saya " + nama +
-      ". Konfirmasi Reuni Akbar Ke IX  FORKOM ASSABIL: " + status + ".";
+      ". Konfirmasi Reuni Akbar Ke IX  FORKOM ASSABILg: " + status + ".";
 
     const url = "https://wa.me/" + NOMOR_WA +
       "?text=" + encodeURIComponent(pesan);
